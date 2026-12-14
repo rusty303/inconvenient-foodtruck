@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://5cwaf47ku7eh"]
+
+[ext_resource type="Script" uid="uid://b8em83kwld23j" path="res://player.gd" id="1_wbfu4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rxg2q"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_glv2v"]
+sky_material = SubResource("ProceduralSkyMaterial_rxg2q")
+
+[sub_resource type="Environment" id="Environment_uu6xs"]
+background_mode = 2
+sky = SubResource("Sky_glv2v")
+glow_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh0ku"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t0dc1"]
+
+[node name="Node3D" type="Node3D" unique_id=1285936153]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=172633110]
+environment = SubResource("Environment_uu6xs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1604324098]
+transform = Transform3D(-0.999953, -0.008401871, 0.00485079, 2.7805946e-08, 0.49999994, 0.86602545, -0.00970161, 0.86598474, -0.49997646, 0, 5.7322783, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=716362975]
+transform = Transform3D(20.828278, 0, 0, 0, 0.084862985, 0, 0, 0, 12.568506, 0, 0, 0)
+use_collision = true
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=188273501]
+script = ExtResource("1_wbfu4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1690899047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0331861, 0)
+mesh = SubResource("CapsuleMesh_sh0ku")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=422529430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0491843, 0)
+shape = SubResource("CapsuleShape3D_t0dc1")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=275500414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7643826, -0.44888562)

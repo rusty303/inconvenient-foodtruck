@@ -1,8 +1,19 @@
 extends CharacterBody3D
 
+@onready var neck :=$"neck(insert charlie kirk joke here)"
+@onready var camera :=$"neck(insert charlie kirk joke here)/Camera3D"
+@export var head_parts: Array[MeshInstance3D]
+
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+
+func _ready():
+	print(is_multiplayer_authority(), " ", head_parts)
+	if is_multiplayer_authority():
+		$"neck(insert charlie kirk joke here)"/Camera3D.make_current()
+		for part in head_parts:
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 func _physics_process(delta: float) -> void:
@@ -16,7 +27,7 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("movement_left", "movement_right", "movement_forward", "movement_backward")
+	var input_dir := Input.get_vector("movement_right", "movement_left", "movement_backward", "movement_forward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
@@ -26,3 +37,12 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	

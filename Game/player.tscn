@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cea8au6gowlw4"]
+
+[ext_resource type="PackedScene" uid="uid://d0oqd1c5nlgr2" path="res://assets/player.glb" id="1_4flbx"]
+
+[node name="player" unique_id=1905725172 instance=ExtResource("1_4flbx")]
+
+[node name="Head" parent="Skeleton" parent_id_path=PackedInt32Array(130546396) index="20" unique_id=2013508457]
+transform = Transform3D(-0.99999994, -2.0971663e-07, -1.9056719e-07, 2.0971663e-07, -0.095460765, -0.9954331, 1.9056719e-07, -0.9954331, 0.09546083, 0.0016639899, 1.1175294, 0.020114038)

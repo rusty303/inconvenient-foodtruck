@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bnakbu3jiyrpn"]
 
 [ext_resource type="Script" uid="uid://b8em83kwld23j" path="res://player.gd" id="1_e2o6t"]
-[ext_resource type="PackedScene" uid="uid://b56bpm4bt8b6b" path="res://assets/low_poly_mannequin_free.glb" id="2_feb5d"]
+[ext_resource type="PackedScene" uid="uid://d0oqd1c5nlgr2" path="res://assets/player.glb" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://owrl1b87slff" path="res://neck.gd" id="3_feb5d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rxg2q"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -33,11 +34,19 @@ use_collision = true
 [node name="Player" type="CharacterBody3D" parent="." unique_id=188273501]
 script = ExtResource("1_e2o6t")
 
-[node name="Sketchfab_Scene" parent="Player" unique_id=818934889 instance=ExtResource("2_feb5d")]
+[node name="player_model" parent="Player" unique_id=1905725172 instance=ExtResource("2_e2o6t")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, -0.15467596, 0, -0.28932333)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=422529430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0491843, 0)
 shape = SubResource("CapsuleShape3D_t0dc1")
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=275500414]
-transform = Transform3D(-0.9991417, 0, 0.041423712, 0, 1, 0, -0.041423712, 0, -0.9991417, 0, 2.5121791, 0.13239911)
+[node name="neck(insert charlie kirk joke here)" type="Node3D" parent="Player" unique_id=334605549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("3_feb5d")
+
+[node name="Camera3D" type="Camera3D" parent="Player/neck(insert charlie kirk joke here)" unique_id=275500414]
+transform = Transform3D(-0.9991417, 0, 0.041423712, 0, 1, 0, -0.041423712, 0, -0.9991417, -0.12636364, -0.034890056, 0)
+
+[node name="Marker3D" type="Marker3D" parent="Player/neck(insert charlie kirk joke here)/Camera3D" unique_id=2025887668]
+transform = Transform3D(0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 0, 0, 1, -0.10807576, -1.9089935, 0.1284528)

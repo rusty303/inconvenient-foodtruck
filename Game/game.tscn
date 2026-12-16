@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://5cwaf47ku7eh"]
+[gd_scene format=3 uid="uid://bnakbu3jiyrpn"]
 
-[ext_resource type="Script" uid="uid://b8em83kwld23j" path="res://player.gd" id="1_wbfu4"]
-[ext_resource type="PackedScene" uid="uid://b56bpm4bt8b6b" path="res://assets/low_poly_mannequin_free.glb" id="2_xkndl"]
+[ext_resource type="Script" uid="uid://b8em83kwld23j" path="res://player.gd" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://b56bpm4bt8b6b" path="res://assets/low_poly_mannequin_free.glb" id="2_feb5d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rxg2q"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,7 +16,6 @@ sky = SubResource("Sky_glv2v")
 glow_enabled = true
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t0dc1"]
-height = 2.6606445
 
 [node name="Node3D" type="Node3D" unique_id=1285936153]
 
@@ -32,13 +31,13 @@ transform = Transform3D(20.828278, 0, 0, 0, 0.084862985, 0, 0, 0, 12.568506, 0, 
 use_collision = true
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=188273501]
-script = ExtResource("1_wbfu4")
+script = ExtResource("1_e2o6t")
 
-[node name="Sketchfab_Scene" parent="Player" unique_id=818934889 instance=ExtResource("2_xkndl")]
+[node name="Sketchfab_Scene" parent="Player" unique_id=818934889 instance=ExtResource("2_feb5d")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=422529430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3795066, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0491843, 0)
 shape = SubResource("CapsuleShape3D_t0dc1")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=275500414]
-transform = Transform3D(-0.9693384, 0.007687534, -0.24560943, 0.0073470143, 0.9999704, 0.0023026932, 0.24561983, 0.00042759284, -0.9693662, 0.01924935, 2.5106804, 0.13671136)
+transform = Transform3D(-0.9991417, 0, 0.041423712, 0, 1, 0, -0.041423712, 0, -0.9991417, 0, 2.5121791, 0.13239911)

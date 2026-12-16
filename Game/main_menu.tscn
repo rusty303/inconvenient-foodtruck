@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://5cwaf47ku7eh"]
+
+[ext_resource type="Texture2D" uid="uid://dsubqygirp6ms" path="res://assets/main_menu_taiyaki.png" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://cf3m17ycwqo1j" path="res://button_play.gd" id="1_jix8l"]
+[ext_resource type="Script" uid="uid://ckmnas11x35te" path="res://button_settings.gd" id="2_glbon"]
+[ext_resource type="Script" uid="uid://biu2mbqnhrol5" path="res://quit_game.gd" id="3_nlkkf"]
+
+[node name="Control" type="Control" unique_id=1709201376]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 137.0
+offset_right = 5.0
+offset_bottom = 137.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play Online" type="Button" parent="." unique_id=1450867946]
+layout_mode = 0
+offset_right = 367.0
+offset_bottom = 110.0
+text = "PLAY ONLINE"
+script = ExtResource("1_jix8l")
+
+[node name="Settings" type="Button" parent="." unique_id=1514684967]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 367.0
+offset_bottom = 220.0
+text = "SETTING	S"
+script = ExtResource("2_glbon")
+
+[node name="Quit Game" type="Button" parent="." unique_id=284981153]
+layout_mode = 0
+offset_top = 220.0
+offset_right = 367.0
+offset_bottom = 330.0
+text = "QUIT GAME"
+script = ExtResource("3_nlkkf")
+
+[node name="Label" type="Label" parent="." unique_id=13221146]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -104.0
+offset_right = 363.0
+offset_bottom = -24.0
+text = "Inconvenient Foodtruck Demo"
+
+[node name="MainMenuTaiyaki" type="Sprite2D" parent="." unique_id=1847491078]
+position = Vector2(846.00006, 117.00001)
+scale = Vector2(2.3520002, 2.278075)
+texture = ExtResource("1_7vrkn")

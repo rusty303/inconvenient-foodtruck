@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cf3m17ycwqo1j" path="res://button_play.gd" id="1_jix8l"]
 [ext_resource type="Script" uid="uid://ckmnas11x35te" path="res://button_settings.gd" id="2_glbon"]
 [ext_resource type="Script" uid="uid://biu2mbqnhrol5" path="res://quit_game.gd" id="3_nlkkf"]
+[ext_resource type="AudioStream" uid="uid://825f0la2bjq2" path="res://Music/main_menu.mp3" id="5_glbon"]
 
 [node name="Control" type="Control" unique_id=1709201376]
 layout_mode = 3
@@ -52,3 +53,7 @@ text = "Inconvenient Foodtruck Demo"
 position = Vector2(846.00006, 117.00001)
 scale = Vector2(2.3520002, 2.278075)
 texture = ExtResource("1_7vrkn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="MainMenuTaiyaki" unique_id=2033736096]
+stream = ExtResource("5_glbon")
+autoplay = true

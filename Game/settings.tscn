@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbs4el8o6qxis"]
 
 [ext_resource type="Script" uid="uid://duiogh4hq3mve" path="res://backbutton.gd" id="1_x2hje"]
+[ext_resource type="AudioStream" uid="uid://825f0la2bjq2" path="res://Music/main_menu.mp3" id="2_nkug2"]
 
 [node name="Control" type="Control" unique_id=1274189176]
 layout_mode = 3
@@ -17,3 +18,9 @@ offset_bottom = 62.0
 text = "<Back
 "
 script = ExtResource("1_x2hje")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1248830701]
+
+[node name="MainMenu" type="AudioStreamPlayer" parent="AudioStreamPlayer" unique_id=2076919773]
+stream = ExtResource("2_nkug2")
+autoplay = true

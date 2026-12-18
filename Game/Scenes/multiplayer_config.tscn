@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dwu2b6ydvoja1"]
 
 [ext_resource type="Script" uid="uid://crustm47a86yl" path="res://High_level_network/Scripts/high_level_ui.gd" id="1_3tofs"]
-[ext_resource type="Script" uid="uid://duiogh4hq3mve" path="res://backbutton.gd" id="1_ra7i5"]
+[ext_resource type="Script" uid="uid://duiogh4hq3mve" path="res://Scripts/backbutton.gd" id="1_ra7i5"]
 
 [node name="HighLevelUI" type="Control" unique_id=1123413160]
 layout_mode = 3

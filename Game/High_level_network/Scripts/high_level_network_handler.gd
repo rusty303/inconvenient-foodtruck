@@ -28,6 +28,7 @@ func start_client() -> void:
 	
 	if error != OK:
 		print("Client couldn't be started: ", error)
+		return
 	
 	#peer.create_client(IP_ADDRESS, PORT)
 	multiplayer. multiplayer_peer = peer

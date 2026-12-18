@@ -17,7 +17,7 @@ visible = false
 transform = Transform3D(0.006597666, 0, -0.3389378, 0, 0.33900198, 0, 0.3389378, 0, 0.006597666, 5.329135, 0, -1.022129)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Game/players" unique_id=915008062]
-_spawnable_scenes = PackedStringArray("uid://cea8au6gowlw4")
+_spawnable_scenes = PackedStringArray("<null>")
 spawn_path = NodePath("..")
 script = ExtResource("4_dugkq")
 network_player = ExtResource("5_2pltu")

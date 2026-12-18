@@ -31,7 +31,7 @@ func start_client() -> void:
 		return
 	
 	#peer.create_client(IP_ADDRESS, PORT)
-	multiplayer. multiplayer_peer = peer
+	multiplayer.multiplayer_peer = peer
 	print ("Connection started!")
 	
 	

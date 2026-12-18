@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bkuecc3c8qpnh"]
+
+[ext_resource type="PackedScene" uid="uid://d0oqd1c5nlgr2" path="res://assets/player.glb" id="2_dugkq"]
+[ext_resource type="PackedScene" uid="uid://5cwaf47ku7eh" path="res://main_menu.tscn" id="3_6bm6p"]
+[ext_resource type="Script" uid="uid://j2kvlpdhhfxh" path="res://High_level_network/Scripts/high_level_multiplayer_spawner.gd" id="4_dugkq"]
+[ext_resource type="PackedScene" uid="uid://qxvbeha04lh2" path="res://assets/Foodtruck.glb" id="5_dugkq"]
+
+[node name="Node3D" type="Node3D" unique_id=1101329708]
+
+[node name="player" parent="." unique_id=1875409824 instance=ExtResource("2_dugkq")]
+transform = Transform3D(0.006597666, 0, -0.3389378, 0, 0.33900198, 0, 0.3389378, 0, 0.006597666, 5.329135, 0, -1.022129)
+
+[node name="Foodtruck" parent="." unique_id=851474729 instance=ExtResource("5_dugkq")]
+
+[node name="Control" parent="." unique_id=1709201376 instance=ExtResource("3_6bm6p")]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=915008062]
+script = ExtResource("4_dugkq")

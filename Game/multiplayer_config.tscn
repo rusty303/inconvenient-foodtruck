@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://dwu2b6ydvoja1"]
 
+[ext_resource type="Script" uid="uid://crustm47a86yl" path="res://High_level_network/Scripts/high_level_ui.gd" id="1_3tofs"]
 [ext_resource type="Script" uid="uid://duiogh4hq3mve" path="res://backbutton.gd" id="1_ra7i5"]
 
-[node name="Control" type="Control" unique_id=1123413160]
+[node name="HighLevelUI" type="Control" unique_id=1123413160]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_3tofs")
 
 [node name="BackButtob" type="Button" parent="." unique_id=2134830859]
 layout_mode = 0
@@ -17,3 +19,20 @@ offset_bottom = 62.0
 text = "<Back
 "
 script = ExtResource("1_ra7i5")
+
+[node name="Server" type="Button" parent="." unique_id=1115414541]
+layout_mode = 0
+offset_top = 67.0
+offset_right = 134.0
+offset_bottom = 129.0
+text = "Host"
+
+[node name="Client" type="Button" parent="." unique_id=2117300691]
+layout_mode = 0
+offset_top = 134.0
+offset_right = 134.0
+offset_bottom = 196.0
+text = "Join"
+
+[connection signal="pressed" from="Server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="Client" to="." method="_on_client_pressed"]

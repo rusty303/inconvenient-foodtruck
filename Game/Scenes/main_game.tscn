@@ -11,6 +11,7 @@
 [node name="Main_menu" parent="." unique_id=1709201376 instance=ExtResource("3_6bm6p")]
 
 [node name="Game" type="Node3D" parent="." unique_id=848520607]
+visible = false
 
 [node name="players" parent="Game" unique_id=1875409824 instance=ExtResource("2_dugkq")]
 transform = Transform3D(0.006597666, 0, -0.3389378, 0, 0.33900198, 0, 0.3389378, 0, 0.006597666, 5.329135, 0, -1.022129)
@@ -22,3 +23,5 @@ script = ExtResource("4_dugkq")
 network_player = ExtResource("5_2pltu")
 
 [node name="Foodtruck" parent="Game" unique_id=851474729 instance=ExtResource("5_dugkq")]
+
+[editable path="Main_menu"]

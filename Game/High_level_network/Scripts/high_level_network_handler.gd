@@ -33,3 +33,16 @@ func start_client() -> void:
 	#peer.create_client(IP_ADDRESS, PORT)
 	multiplayer. multiplayer_peer = peer
 	print ("Connection started!")
+	
+	
+func _ready() -> void:
+	multiplayer.connected_to_server.connect(_on_connected)
+	multiplayer.connection_failed.connect(_on_connection_failed)
+	
+	
+func _on_connected() -> void:
+	print("Connected to server successfully!")
+	
+	
+func _on_connection_failed():
+	print("Connection failed")

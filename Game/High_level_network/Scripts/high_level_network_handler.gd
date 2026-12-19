@@ -1,5 +1,7 @@
 extends Node
 
+signal game_entered
+
 const IP_ADDRESS: String = "localhost"
 const PORT: int = 42069
 

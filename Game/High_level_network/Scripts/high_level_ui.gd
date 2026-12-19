@@ -1,5 +1,7 @@
 extends Control
 
+@export var ip_input: LineEdit
+
 
 func _on_server_pressed() -> void:
 	if HighLevelNetworkHandler.start_server():

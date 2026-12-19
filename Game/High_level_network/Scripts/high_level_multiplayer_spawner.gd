@@ -10,7 +10,8 @@ func _ready() -> void:
 		
 
 func _on_peer_connected(id: int):
-	spawn_player.call_deferred(1)
+	spawn_player.call_deferred(id)
+	
 	
 func spawn_player(id: int) -> void:
 	if !multiplayer.is_server(): return

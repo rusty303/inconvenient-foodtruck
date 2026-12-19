@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3tofs")
 
-[node name="BackButtob" type="Button" parent="." unique_id=2134830859]
+[node name="BackButton" type="Button" parent="." unique_id=2134830859]
 layout_mode = 0
 offset_right = 134.0
 offset_bottom = 62.0

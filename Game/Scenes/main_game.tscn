@@ -1,14 +1,60 @@
 [gd_scene format=3 uid="uid://bkuecc3c8qpnh"]
 
+[ext_resource type="PackedScene" uid="uid://dwu2b6ydvoja1" path="res://Scenes/multiplayer_config.tscn" id="2_bb2iq"]
 [ext_resource type="PackedScene" uid="uid://d0oqd1c5nlgr2" path="res://assets/player.glb" id="2_dugkq"]
 [ext_resource type="PackedScene" uid="uid://5cwaf47ku7eh" path="res://Scenes/main_menu.tscn" id="3_6bm6p"]
 [ext_resource type="Script" uid="uid://j2kvlpdhhfxh" path="res://High_level_network/Scripts/high_level_multiplayer_spawner.gd" id="4_dugkq"]
 [ext_resource type="PackedScene" uid="uid://cea8au6gowlw4" path="res://Scenes/player.tscn" id="5_2pltu"]
 [ext_resource type="PackedScene" uid="uid://qxvbeha04lh2" path="res://assets/Foodtruck.glb" id="5_dugkq"]
 
+[sub_resource type="GDScript" id="GDScript_i6snd"]
+script/source = "#/extends Node3D
+\"\"\"
+@onready var main_menu = $Main_menu
+@onready var game = $Game
+
+func enter_game() -> void:
+	main_menu.hide()
+	game.show()
+
+func _ready() -> void:
+	if HighLevelNetworkHandler.enter_game_after_connection:
+		enter_game()\"\"\"
+#/		HighLevelNetworkHandler.enter_game_after_connection = false
+
+extends Node3D
+
+@onready var main_menu = $Main_menu
+@onready var game = $Game
+
+
+func enter_game() -> void:
+	print(\"Entering game...\")
+	print(\"Main Menu found: \", main_menu != null)
+	print(\"Game found: \", game != null)
+
+	main_menu.hide()
+	game.show()
+
+	print(\"Game visibility: \", game.visible)
+
+
+func _ready() -> void:
+	print(\"Main Game loaded!\")
+	print(\"Enter game flag: \", HighLevelNetworkHandler.enter_game_after_connection)
+
+	if HighLevelNetworkHandler.enter_game_after_connection:
+		enter_game()
+		HighLevelNetworkHandler.enter_game_after_connection = false
+"
+
 [node name="Node3D" type="Node3D" unique_id=1101329708]
+script = SubResource("GDScript_i6snd")
 
 [node name="Main_menu" parent="." unique_id=1709201376 instance=ExtResource("3_6bm6p")]
+
+[node name="HighLevelUI" parent="Main_menu/Play Online" parent_id_path=PackedInt32Array(1709201376, 1450867946) index="0" unique_id=1123413160 instance=ExtResource("2_bb2iq")]
+layout_mode = 1
 
 [node name="Game" type="Node3D" parent="." unique_id=848520607]
 visible = false
@@ -17,7 +63,6 @@ visible = false
 transform = Transform3D(0.006597666, 0, -0.3389378, 0, 0.33900198, 0, 0.3389378, 0, 0.006597666, 5.329135, 0, -1.022129)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Game/players" unique_id=915008062]
-_spawnable_scenes = PackedStringArray("<null>")
 spawn_path = NodePath("..")
 script = ExtResource("4_dugkq")
 network_player = ExtResource("5_2pltu")
@@ -25,3 +70,4 @@ network_player = ExtResource("5_2pltu")
 [node name="Foodtruck" parent="Game" unique_id=851474729 instance=ExtResource("5_dugkq")]
 
 [editable path="Main_menu"]
+[editable path="Main_menu/Play Online/HighLevelUI"]

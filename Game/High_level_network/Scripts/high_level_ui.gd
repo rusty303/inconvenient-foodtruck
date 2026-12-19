@@ -8,7 +8,6 @@ func _on_server_pressed() -> void:
 
 func _on_client_pressed() -> void:
 	HighLevelNetworkHandler.start_client()
-	enter_game()
 
 
 func enter_game() -> void:

@@ -8,15 +8,24 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
+
+func _enter_tree() -> void:
+	set_multiplayer_authority(name.to_int())
+	
+
 func _ready():
-	print(is_multiplayer_authority(), " ", head_parts)
-	if is_multiplayer_authority():
-		$"neck(insert charlie kirk joke here)"/Camera3D.make_current()
-		for part in head_parts:
-			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if !is_multiplayer_authority():
+		return
+	camera.make_current()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	for part in head_parts:
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 func _physics_process(delta: float) -> void:
+	if !is_multiplayer_authority():
+		return
+		 
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -40,6 +49,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if !is_multiplayer_authority():
+		return
+		
 	if event is InputEventMouseButton:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed("ui_cancel"):

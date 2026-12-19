@@ -3,71 +3,93 @@
 [ext_resource type="PackedScene" uid="uid://dwu2b6ydvoja1" path="res://Scenes/multiplayer_config.tscn" id="2_bb2iq"]
 [ext_resource type="PackedScene" uid="uid://d0oqd1c5nlgr2" path="res://assets/player.glb" id="2_dugkq"]
 [ext_resource type="PackedScene" uid="uid://5cwaf47ku7eh" path="res://Scenes/main_menu.tscn" id="3_6bm6p"]
+[ext_resource type="PackedScene" uid="uid://cbs4el8o6qxis" path="res://Scenes/settings.tscn" id="3_18r40"]
 [ext_resource type="Script" uid="uid://j2kvlpdhhfxh" path="res://High_level_network/Scripts/high_level_multiplayer_spawner.gd" id="4_dugkq"]
 [ext_resource type="PackedScene" uid="uid://cea8au6gowlw4" path="res://Scenes/player.tscn" id="5_2pltu"]
 [ext_resource type="PackedScene" uid="uid://qxvbeha04lh2" path="res://assets/Foodtruck.glb" id="5_dugkq"]
 
 [sub_resource type="GDScript" id="GDScript_i6snd"]
-script/source = "#/extends Node3D
-\"\"\"
-@onready var main_menu = $Main_menu
-@onready var game = $Game
+script/source = "extends Node3D
 
-func enter_game() -> void:
-	main_menu.hide()
-	game.show()
-
-func _ready() -> void:
-	if HighLevelNetworkHandler.enter_game_after_connection:
-		enter_game()\"\"\"
-#/		HighLevelNetworkHandler.enter_game_after_connection = false
-
-extends Node3D
-
-@onready var main_menu = $Main_menu
-@onready var game = $Game
+@export var main_menu: Control
+@export var high_level_ui: Control
+@export var game: Node3D
+@export var settings: Control
 
 
-func enter_game() -> void:
-	print(\"Entering game...\")
-	print(\"Main Menu found: \", main_menu != null)
-	print(\"Game found: \", game != null)
 
-	main_menu.hide()
-	game.show()
-
-	print(\"Game visibility: \", game.visible)
+func show_multiplayer_config() -> void:
+	main_menu.visible = false
+	high_level_ui.visible = true
+	settings.visible = false
+	game.visible = false
+	
 
 
 func _ready() -> void:
-	print(\"Main Game loaded!\")
-	print(\"Enter game flag: \", HighLevelNetworkHandler.enter_game_after_connection)
+	add_to_group(\"main_menu\")
+	HighLevelNetworkHandler.game_entered.connect(_on_game_entered)
+	game.visible = false
+	main_menu.visible = true
+	high_level_ui.visible = false
+	settings.visible = false
+	game.visible = false
 
-	if HighLevelNetworkHandler.enter_game_after_connection:
-		enter_game()
-		HighLevelNetworkHandler.enter_game_after_connection = false
+	
+func return_to_main_menu() -> void:
+	main_menu.visible = true
+	high_level_ui.visible = false
+	settings.visible = false
+	game.visible = false
+
+
+
+func show_settings() -> void:
+	main_menu.visible = false
+	high_level_ui.visible = false
+	settings.visible = true
+	game.visible = false
+	
+
+func _on_game_entered() -> void:
+	main_menu.visible = false
+	game.visible = true
 "
 
-[node name="Node3D" type="Node3D" unique_id=1101329708]
+[node name="Node3D" type="Node3D" unique_id=1101329708 node_paths=PackedStringArray("main_menu", "high_level_ui", "game", "settings")]
 script = SubResource("GDScript_i6snd")
+main_menu = NodePath("Main_menu")
+high_level_ui = NodePath("HighLevelUI")
+game = NodePath("Game")
+settings = NodePath("Settings")
 
 [node name="Main_menu" parent="." unique_id=1709201376 instance=ExtResource("3_6bm6p")]
 
-[node name="HighLevelUI" parent="Main_menu/Play Online" parent_id_path=PackedInt32Array(1709201376, 1450867946) index="0" unique_id=1123413160 instance=ExtResource("2_bb2iq")]
-layout_mode = 1
-
 [node name="Game" type="Node3D" parent="." unique_id=848520607]
-visible = false
 
 [node name="players" parent="Game" unique_id=1875409824 instance=ExtResource("2_dugkq")]
 transform = Transform3D(0.006597666, 0, -0.3389378, 0, 0.33900198, 0, 0.3389378, 0, 0.006597666, 5.329135, 0, -1.022129)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Game/players" unique_id=915008062]
+_spawnable_scenes = PackedStringArray("uid://cea8au6gowlw4")
 spawn_path = NodePath("..")
 script = ExtResource("4_dugkq")
 network_player = ExtResource("5_2pltu")
 
 [node name="Foodtruck" parent="Game" unique_id=851474729 instance=ExtResource("5_dugkq")]
 
+[node name="HighLevelUI" parent="." unique_id=1123413160 instance=ExtResource("2_bb2iq")]
+offset_left = 5.0
+offset_top = 137.0
+offset_right = 5.0
+offset_bottom = 137.0
+
+[node name="Settings" parent="." unique_id=1274189176 instance=ExtResource("3_18r40")]
+offset_left = 5.0
+offset_top = 247.0
+offset_right = 5.0
+offset_bottom = 247.0
+
 [editable path="Main_menu"]
-[editable path="Main_menu/Play Online/HighLevelUI"]
+[editable path="HighLevelUI"]
+[editable path="Settings"]

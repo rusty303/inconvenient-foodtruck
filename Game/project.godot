@@ -11,7 +11,8 @@ config_version=5
 [application]
 
 config/name="inconvenient-foodtruck"
-run/main_scene="uid://5cwaf47ku7eh"
+run/main_scene="uid://bkuecc3c8qpnh"
+run/disable_stderr=true
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

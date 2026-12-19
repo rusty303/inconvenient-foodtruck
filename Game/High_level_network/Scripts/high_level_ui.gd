@@ -2,13 +2,12 @@ extends Control
 
 
 func _on_server_pressed() -> void:
-	HighLevelNetworkHandler.start_server()
-	enter_game()
+	if HighLevelNetworkHandler.start_server():
+		HighLevelNetworkHandler.enter_game()
 
 
 func _on_client_pressed() -> void:
-	HighLevelNetworkHandler.start_client()
-
-
-func enter_game() -> void:
-	get_tree().change_scene_to_file("res://Scenes/main_game.tscn")
+	var ip := HighLevelNetworkHandler.IP_ADDRESS
+	if ip_input and ip_input.text.strip_edges() != "":
+		ip = ip_input.text.strip_edges()
+	HighLevelNetworkHandler.start_client(ip)

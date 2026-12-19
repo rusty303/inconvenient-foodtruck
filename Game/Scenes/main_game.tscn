@@ -54,6 +54,9 @@ func show_settings() -> void:
 func _on_game_entered() -> void:
 	main_menu.visible = false
 	game.visible = true
+	high_level_ui.visible = false
+	settings.visible = false
+	
 "
 
 [node name="Node3D" type="Node3D" unique_id=1101329708 node_paths=PackedStringArray("main_menu", "high_level_ui", "game", "settings")]
